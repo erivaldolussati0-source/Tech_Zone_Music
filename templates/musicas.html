@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Músicas - Tech Zone</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    /* Estilo para a capa da música */
+    .capa-musica {
+      max-width: 200px;
+      height: auto;
+      display: block;
+      margin-bottom: 10px;
+    }
+    
+    /* Card básico para organização */
+    .card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head> 
+
+<body>
+  <header>
+    <img src="{{ url_for('static', filename='tech_zone_logo.png') }}" class="logo" alt="Tech Zone Logo">
+    <nav>
+      <a href="/">Início</a>
+      <a href="/musicas">Músicas</a>
+      <a href="/videos">Vídeos</a>
+    </nav>
+  </header> 
+
+  <div class="container">
+    <h1>🎶 Nossas Músicas</h1> 
+
+    <!-- Formulário de pesquisa -->
+    <form method="get" action="/musicas">
+      <input type="text" name="query" placeholder="Pesquisar música..." required value="{{ query }}">
+      <button type="submit">Buscar</button>
+    </form> 
+
+    {% if musicas %}
+      {% for musica in musicas %}
+        <div class="card">
+          <h2>{{ musica['titulo'] }}</h2>
+          <p>Artista: {{ musica['artista'] }}</p> 
+
+          <img src="{{ url_for('static', filename='covers/' ~ musica['capa']) }}" alt="Capa de {{ musica['titulo'] }}" class="capa-musica">
+
+          <audio controls>
+            <source src="{{ url_for('static', filename='uploads/' ~ musica['ficheiro']) }}" type="audio/mpeg">
+            Seu navegador não suporta o áudio.
+          </audio>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>Nenhuma música encontrada 😢</p>
+    {% endif %}
+  </div> 
+
+  <footer>
+    <p>© 2025 Tech Zone</p>
+  </footer>
+</body>
+</html>

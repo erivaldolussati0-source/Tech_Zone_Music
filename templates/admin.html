@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Tech Zone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<header>
+    <h1>⚔️ Painel do Administrador</h1>
+    <a href="/logout" class="logout">Sair</a>
+</header>
+
+<div class="container">
+
+    <h2>🎵 Enviar Música</h2>
+    <form action="/admin/upload-musica" method="POST" enctype="multipart/form-data">
+        <label>Título:</label>
+        <input type="text" name="titulo" required>
+
+        <label>Artista:</label>
+        <input type="text" name="artista" required>
+
+        <label>Ficheiro (MP3):</label>
+        <input type="file" name="ficheiro" accept="audio/*" required>
+
+        <label>Capa:</label>
+        <input type="file" name="capa" accept="image/*">
+
+        <button>Enviar Música</button>
+    </form>
+
+    <hr>
+
+    <h2>📂 Lista de Músicas</h2>
+    {% for m in musicas %}
+        <div class="card">
+            <strong>{{ m['titulo'] }}</strong> — {{ m['artista'] }}
+
+            <form action="/admin/delete-musica/{{ m['id'] }}" method="POST" class="inline">
+                <button class="delete">Eliminar</button>
+            </form>
+        </div>
+    {% endfor %}
+
+    <hr>
+
+    <h2>🎥 Enviar Vídeo</h2>
+    <form action="/admin/upload-video" method="POST" enctype="multipart/form-data">
+        <label>Título:</label>
+        <input type="text" name="titulo" required>
+
+        <label>Tipo:</label><br>
+        <input type="radio" name="tipo" value="ficheiro" checked> Arquivo
+        <input type="radio" name="tipo" value="youtube"> Youtube Link
+        <br><br>
+
+        <label>Ficheiro MP4:</label>
+        <input type="file" name="ficheiro" accept="video/*">
+
+        <label>URL YouTube:</label>
+        <input type="text" name="youtube">
+
+        <button>Enviar Vídeo</button>
+    </form>
+
+    <hr>
+
+    <h2>📂 Lista de Vídeos</h2>
+    {% for v in videos %}
+        <div class="card">
+            <strong>{{ v['titulo'] }}</strong>
+
+            <form action="/admin/delete-video/{{ v['id'] }}" method="POST" class="inline">
+                <button class="delete">Eliminar</button>
+            </form>
+        </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

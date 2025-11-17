@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vídeos - Tech Zone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='tech_zone_logo.png') }}" alt="logo">
+    <nav>
+        <a href="/">Início</a>
+        <a href="/musicas">Músicas</a>
+        <a href="/videos">Vídeos</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>🎥 Nossos Vídeos</h1>
+
+    <!-- Pesquisa -->
+    <form method="get" action="/videos">
+        <input type="text" name="query" placeholder="Pesquisar..." value="{{ query }}">
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if videos %}
+        {% for video in videos %}
+            <div class="card">
+
+                <h2>{{ video['titulo'] }}</h2>
+
+                {% if video['tipo'] == 'ficheiro' %}
+                    <video width="100%" controls>
+                        <source src="{{ url_for('uploads', filename=video['caminho']) }}">
+                    </video>
+
+                {% else %}
+                    <iframe width="100%" height="250"
+                        src="{{ video['caminho'] | replace('watch?v=', 'embed/') }}"
+                        frameborder="0" allowfullscreen></iframe>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Nenhum vídeo encontrado 😢</p>
+    {% endif %}
+</div>
+
+<footer>
+    <p>© 2025 Tech Zone</p>
+</footer>
+
+</body>
+</html>

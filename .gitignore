@@ -1,0 +1,16 @@
+# Ignorar arquivos Python compilados
+__pycache__/
+*.pyc
+
+# Ignorar banco de dados SQLite
+techzone.db
+
+# Ignorar sessão Flask e arquivos temporários
+flask_session/
+
+# Ignorar uploads (músicas, capas, vídeos)
+static/uploads/
+static/covers/
+
+# Ignorar variáveis de ambiente
+.env
